@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Adithya Narayan – Product Manager</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Portfolio of Adithya Narayan – Product Manager & MSEM Grad based in Nashville, TN." />
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #ffffff;
+      --text: #111111;
+      --muted: #666666;
+      --border: #e5e5e5;
+      --accent: #0077ff;
+      --accent-soft: #eef4ff;
+      --max-width: 960px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .page {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(18px);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .nav {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 1rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: baseline;
+      gap: 0.5rem;
+    }
+
+    .nav-name {
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    .nav-tagline {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.25rem;
+      font-size: 0.9rem;
+    }
+
+    .nav-links a {
+      position: relative;
+      padding-bottom: 0.1rem;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      background: var(--accent);
+      transition: width 0.2s ease-out;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    main {
+      flex: 1;
+    }
+
+    section {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 3.5rem 1.25rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* Hero */
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 2.2fr) minmax(0, 1.8fr);
+      align-items: center;
+      gap: 3rem;
+      padding-top: 4rem;
+      padding-bottom: 4rem;
+    }
+
+    .hero-kicker {
+      text-transform: uppercase;
+      font-size: 0.8rem;
+      letter-spacing: 0.16em;
+      color: var(--muted);
+      margin-bottom: 0.75rem;
+    }
+
+    .hero-title {
+      font-size: clamp(2.3rem, 4vw, 3rem);
+      line-height: 1.05;
+      margin: 0 0 1rem;
+    }
+
+    .hero-title span {
+      background: linear-gradient(120deg, var(--accent), #00c0ff);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero-subtitle {
+      font-size: 1rem;
+      line-height: 1.6;
+      color: var(--muted);
+      max-width: 34rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.65rem 1.25rem;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.15s ease-out, border-color 0.15s ease-out, transform 0.15s ease-out, box-shadow 0.15s ease-out;
+    }
+
+    .button-primary {
+      background: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 10px 30px rgba(0, 119, 255, 0.25);
+    }
+
+    .button-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 14px 40px rgba(0, 119, 255, 0.3);
+    }
+
+    .button-ghost {
+      background: transparent;
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .button-ghost:hover {
+      border-color: var(--accent);
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 1.25rem;
+    }
+
+    .hero-meta span {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .hero-meta-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--accent);
+    }
+
+    .hero-right {
+      border-radius: 1.5rem;
+      border: 1px solid var(--border);
+      padding: 1.5rem;
+      background: #fafafa;
+    }
+
+    .hero-right-title {
+      font-size: 0.9rem;
+      font-weight: 500;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero-pill {
+      font-size: 0.8rem;
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: inline-flex;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero-list {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 1rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .hero-list li + li {
+      margin-top: 0.35rem;
+    }
+
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.25rem;
+    }
+
+    .hero-tag {
+      font-size: 0.75rem;
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+    }
+
+    /* Section headings & layout */
+    .section-heading {
+      font-size: 0.85rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.75rem;
+    }
+
+    .section-title {
+      font-size: 1.4rem;
+      margin: 0 0 0.5rem;
+    }
+
+    .section-description {
+      font-size: 0.95rem;
+      color: var(--muted);
+      max-width: 32rem;
+      margin-bottom: 2rem;
+    }
+
+    .two-column {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1.6fr);
+      gap: 3rem;
+    }
+
+    /* About */
+    .about-text p {
+      margin: 0 0 0.9rem;
+      font-size: 0.96rem;
+      line-height: 1.7;
+    }
+
+    .key-facts {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1rem;
+      font-size: 0.85rem;
+      margin-top: 1.5rem;
+    }
+
+    .key-fact-label {
+      text-transform: uppercase;
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-bottom: 0.2rem;
+    }
+
+    /* Experience */
+    .experience-list {
+      display: grid;
+      gap: 1.25rem;
+    }
+
+    .experience-item {
+      padding-bottom: 1.1rem;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .experience-item:last-child {
+      border-bottom: none;
+    }
+
+    .exp-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.4rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .exp-role {
+      font-weight: 500;
+    }
+
+    .exp-company {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .exp-meta {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .exp-bullets {
+      list-style: disc;
+      padding-left: 1rem;
+      margin: 0.3rem 0 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .exp-bullets li + li {
+      margin-top: 0.25rem;
+    }
+
+    /* Projects */
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .project-card {
+      border-radius: 1rem;
+      border: 1px solid var(--border);
+      padding: 1.25rem;
+      background: #fafafa;
+      transition: transform 0.15s ease-out, box-shadow 0.15s ease-out, border-color 0.15s ease-out;
+    }
+
+    .project-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.04);
+      border-color: #d0d0d0;
+    }
+
+    .project-title {
+      font-size: 1rem;
+      font-weight: 500;
+      margin-bottom: 0.25rem;
+    }
+
+    .project-meta {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 0.5rem;
+    }
+
+    .project-description {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 0.75rem;
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+
+    .project-tag {
+      font-size: 0.75rem;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+
+    /* Skills & extras */
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .pill {
+      font-size: 0.78rem;
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #fafafa;
+    }
+
+    .list-compact {
+      list-style: none;
+      padding: 0;
+      margin: 0.4rem 0 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .list-compact li + li {
+      margin-top: 0.2rem;
+    }
+
+    /* Contact */
+    .contact-card {
+      border-radius: 1rem;
+      border: 1px solid var(--border);
+      padding: 1.75rem;
+      background: #fafafa;
+      display: grid;
+      gap: 1.5rem;
+    }
+
+    .contact-heading {
+      font-size: 1.1rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .contact-note {
+      font-size: 0.93rem;
+      color: var(--muted);
+    }
+
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      font-size: 0.9rem;
+    }
+
+    .contact-chip {
+      padding: 0.5rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: #ffffff;
+    }
+
+    footer {
+      padding: 2rem 1.25rem 2.5rem;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 800px) {
+      .hero {
+        grid-template-columns: minmax(0, 1fr);
+        padding-top: 2.5rem;
+      }
+
+      .hero-right {
+        order: -1;
+      }
+
+      .two-column {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .nav {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .nav-links {
+        width: 100%;
+        justify-content: flex-start;
+        overflow-x: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <nav class="nav">
+        <div class="nav-left">
+          <div class="nav-name">Adithya Narayan</div>
+          <div class="nav-tagline">Product Manager & MSEM Grad</div>
+        </div>
+        <div class="nav-links">
+          <a href="#about">About</a>
+          <a href="#experience">Experience</a>
+          <a href="#projects">Projects</a>
+          <a href="#skills">Skills</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <!-- HERO -->
+      <section class="hero" id="top">
+        <div>
+          <div class="hero-kicker">Product · Analytics · Systems Thinking</div>
+          <h1 class="hero-title">
+            Building <span>data-driven products</span> that move real-world metrics.
+          </h1>
+          <p class="hero-subtitle">
+            I’m Adithya, a Nashville-based Product Manager and MSEM grad who enjoys turning messy,
+            cross-functional problems into measurable impact — from churn prediction platforms to
+            supply chain optimization and smart retail experiences.
+          </p>
+          <div class="hero-actions">
+            <a href="#projects" class="button button-primary">View selected work</a>
+            <a href="#contact" class="button button-ghost">Get in touch</a>
+          </div>
+          <div class="hero-meta">
+            <span><span class="hero-meta-dot"></span>Nashville, TN (open to relocation)</span>
+            <span>Previously · Capillary Technologies · Sonata Software · UMass Amherst</span>
+          </div>
+        </div>
+
+        <aside class="hero-right" aria-label="Snapshot">
+          <div class="hero-pill">Current · Product Analyst at Heritage Steel</div>
+          <div class="hero-right-title">At a glance</div>
+          <ul class="hero-list">
+            <li>Improved customer retention by 10% with AI-driven churn prediction.</li>
+            <li>Cut food waste by 20% through inventory forecasting at UMass Dining.</li>
+            <li>Launched subscription strategy leading to 1,500+ units sold in month one.</li>
+          </ul>
+          <div class="hero-tags">
+            <span class="hero-tag">Product Strategy</span>
+            <span class="hero-tag">Experimentation</span>
+            <span class="hero-tag">SQL & Analytics</span>
+            <span class="hero-tag">AI-powered Experiences</span>
+          </div>
+        </aside>
+      </section>
+
+      <!-- ABOUT -->
+      <section id="about">
+        <div class="two-column">
+          <div>
+            <div class="section-heading">About</div>
+            <h2 class="section-title">I like shipping things that actually get used.</h2>
+            <p class="section-description">
+              My background blends software development, product management, and operations —
+              from large-scale D365 implementations to AI-driven loyalty products and university-scale
+              dining operations.
+            </p>
+          </div>
+          <div class="about-text">
+            <p>
+              I started my career as a Software Developer at Sonata Software working on one of the
+              largest Dynamics 365 implementations with Microsoft, then moved into product roles at
+              Capillary Technologies and early-stage teams. Along the way, I’ve learned to navigate
+              ambiguity, collaborate with cross-functional partners, and keep the roadmap grounded in data.
+            </p>
+            <p>
+              Recently, I completed my M.S. in Engineering Management at UMass Amherst while leading
+              operations and inventory optimization initiatives in UMass Dining and contributing as a
+              Graduate Teaching Assistant.
+            </p>
+            <p>
+              I care about building products that sit at the intersection of <strong>data, operations,
+              and human behavior</strong> — whether that’s reducing churn, improving supply chain visibility,
+              or making physical retail a little smarter.
+            </p>
+
+            <div class="key-facts">
+              <div>
+                <div class="key-fact-label">Currently</div>
+                <div>Product Analyst at Heritage Steel</div>
+              </div>
+              <div>
+                <div class="key-fact-label">Previously</div>
+                <div>Product Manager · Software Developer · Ops Manager</div>
+              </div>
+              <div>
+                <div class="key-fact-label">Education</div>
+                <div>M.S. Engineering Management, UMass Amherst<br />B.Tech EEE, VIT</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- EXPERIENCE -->
+      <section id="experience">
+        <div class="section-heading">Experience</div>
+        <h2 class="section-title">Roles that shaped how I build.</h2>
+        <p class="section-description">
+          A mix of product, analytics, engineering, and operations across SaaS, retail, and education.
+        </p>
+
+        <div class="experience-list">
+          <article class="experience-item">
+            <div class="exp-top">
+              <div>
+                <div class="exp-role">Product Analyst</div>
+                <div class="exp-company">Heritage Steel · Full-time</div>
+              </div>
+              <div class="exp-meta">Feb 2025 – Present · Clarksville, TN</div>
+            </div>
+            <ul class="exp-bullets">
+              <li>Analyzing manufacturing and supply chain data to inform product roadmap and operations decisions.</li>
+              <li>Partnering with cross-functional teams to improve visibility into plant performance and customer demand.</li>
+            </ul>
+          </article>
+
+          <article class="experience-item">
+            <div class="exp-top">
+              <div>
+                <div class="exp-role">Technology Project Lead</div>
+                <div class="exp-company">NAAAP (National Association of Asian American Professionals)</div>
+              </div>
+              <div class="exp-meta">Aug 2024 – Feb 2025 · Chicago, IL</div>
+            </div>
+            <ul class="exp-bullets">
+              <li>Led technology initiatives to support member engagement and internal operations.</li>
+              <li>Collaborated with volunteers and stakeholders to define requirements and ship improvements on lean timelines.</li>
+            </ul>
+          </article>
+
+          <article class="experience-item">
+            <div class="exp-top">
+              <div>
+                <div class="exp-role">Product Manager</div>
+                <div class="exp-company">Capillary Technologies</div>
+              </div>
+              <div class="exp-meta">Dec 2021 – Jul 2022 · Bengaluru, India</div>
+            </div>
+            <ul class="exp-bullets">
+              <li>Owned PRDs and led a workflow revamp focused on data integrity, reducing customer support inquiries by 15%.</li>
+              <li>Partnered with engineering and customer success to ship LSTM-based churn prediction models, increasing retention by 10%.</li>
+              <li>Defined QA practices and metrics for AI models, improving performance by 15% and accelerating adoption across 40+ organizations.</li>
+              <li>Led the development of transformer-based personalized marketing text generation and an AI metrics dashboard that boosted team productivity by 20%.</li>
+            </ul>
+          </article>
+
+          <article class="experience-item">
+            <div class="exp-top">
+              <div>
+                <div class="exp-role">Manager – UMass Dining Services</div>
+                <div class="exp-company">University of Massachusetts Amherst</div>
+              </div>
+              <div class="exp-meta">Feb 2023 – May 2024 · Amherst, MA</div>
+            </div>
+            <ul class="exp-bullets">
+              <li>Designed and implemented real-time inventory tracking systems to improve demand forecasting and reduce stockouts by 10%.</li>
+              <li>Built forecasting models for perishables and non-perishables, reducing waste by 20% and improving inventory accuracy by 20%.</li>
+              <li>Implemented process improvements (including allergen labeling) that boosted service efficiency by 15% and improved guest experience.</li>
+            </ul>
+          </article>
+
+          <article class="experience-item">
+            <div class="exp-top">
+              <div>
+                <div class="exp-role">Software Developer</div>
+                <div class="exp-company">Sonata Software</div>
+              </div>
+              <div class="exp-meta">Nov 2020 – Dec 2021 · Bengaluru, India</div>
+            </div>
+            <ul class="exp-bullets">
+              <li>Developed scalable solutions on SQL Server and X++ for one of the largest D365 implementations with Microsoft.</li>
+              <li>Reduced system downtime by 15% through hotfixes and backlog management for high-severity bugs.</li>
+              <li>Created detailed test cases and documentation, improving QA coverage and bug detection by 20%.</li>
+            </ul>
+          </article>
+
+          <article class="experience-item">
+            <div class="exp-top">
+              <div>
+                <div class="exp-role">Product Consultant</div>
+                <div class="exp-company">Out of the Box</div>
+              </div>
+              <div class="exp-meta">May 2020 – Nov 2021 · Chennai, India</div>
+            </div>
+            <ul class="exp-bullets">
+              <li>Conducted 100+ customer discovery interviews and financial analysis to refine product-market fit.</li>
+              <li>Launched a subscription-based strategy that improved recurring revenue KPIs by 20% and drove 1,500+ units sold in month one.</li>
+              <li>Built Tableau dashboards to track delivery KPIs, improving delivery accuracy by 18%.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <!-- PROJECTS -->
+      <section id="projects">
+        <div class="section-heading">Projects</div>
+        <h2 class="section-title">Selected work</h2>
+        <p class="section-description">
+          A few initiatives that capture how I approach product discovery, experimentation, and execution.
+        </p>
+
+        <div class="project-grid">
+          <article class="project-card">
+            <h3 class="project-title">AI-Driven Churn Prediction & Engagement Platform</h3>
+            <div class="project-meta">Capillary Technologies · B2B SaaS · Customer Loyalty</div>
+            <p class="project-description">
+              Partnered with engineering and customer success to design and ship LSTM-based churn models
+              and proactive engagement workflows. Improved model performance by 15% and increased
+              customer retention by 10% across 40+ organizations.
+            </p>
+            <div class="project-tags">
+              <span class="project-tag">Product Management</span>
+              <span class="project-tag">LSTM</span>
+              <span class="project-tag">Experimentation</span>
+              <span class="project-tag">Customer Success</span>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <h3 class="project-title">Inventory Forecasting for UMass Dining</h3>
+            <div class="project-meta">UMass Amherst · Operations · Analytics</div>
+            <p class="project-description">
+              Designed forecasting and tracking systems for perishable and non-perishable items across UMass
+              Dining. Reduced food waste by 20%, stockouts by 10%, and improved inventory accuracy by 20%
+              while maintaining compliance with health & safety standards.
+            </p>
+            <div class="project-tags">
+              <span class="project-tag">SQL / Excel</span>
+              <span class="project-tag">Forecasting</span>
+              <span class="project-tag">Supply Chain</span>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <h3 class="project-title">Subscription-First Strategy for D2C Furniture</h3>
+            <div class="project-meta">Out of the Box · D2C · Market Discovery</div>
+            <p class="project-description">
+              Conducted 100+ customer interviews to refine positioning and pricing for a line of cardboard
+              furniture. Launched a subscription-based model that improved recurring revenue KPIs by 20%
+              and led to 1,500+ units sold in the first month.
+            </p>
+            <div class="project-tags">
+              <span class="project-tag">Customer Discovery</span>
+              <span class="project-tag">Pricing</span>
+              <span class="project-tag">Go-to-Market</span>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <h3 class="project-title">ZEN KART – Smart Retail Cart</h3>
+            <div class="project-meta">Patent · Smart Retail · IoT</div>
+            <p class="project-description">
+              Co-invented a smart trolley with product authentication and fast billing designed to reduce
+              retail malpractice and friction at checkout. Combined IoT, authentication mechanisms, and
+              an improved in-store experience.
+            </p>
+            <div class="project-tags">
+              <span class="project-tag">IoT</span>
+              <span class="project-tag">Retail Tech</span>
+              <span class="project-tag">Hardware + Software</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- SKILLS / EDUCATION / EXTRAS -->
+      <section id="skills">
+        <div class="two-column">
+          <div>
+            <div class="section-heading">Skills</div>
+            <h2 class="section-title">Things I bring to a team.</h2>
+            <p class="section-description">
+              A mix of product thinking, analytics, and the ability to collaborate across engineering, design,
+              and operations.
+            </p>
+
+            <h3 style="font-size:0.95rem; margin-top:1rem;">Product & Strategy</h3>
+            <div class="pill-row">
+              <span class="pill">Roadmapping</span>
+              <span class="pill">PRD Writing</span>
+              <span class="pill">Stakeholder Management</span>
+              <span class="pill">Experiment Design</span>
+              <span class="pill">Customer Discovery</span>
+            </div>
+
+            <h3 style="font-size:0.95rem; margin-top:1.25rem;">Data & Technical</h3>
+            <div class="pill-row">
+              <span class="pill">SQL</span>
+              <span class="pill">Excel / Sheets</span>
+              <span class="pill">Tableau</span>
+              <span class="pill">AI / ML Concepts (LSTM, Transformers)</span>
+              <span class="pill">D365 / X++</span>
+            </div>
+
+            <h3 style="font-size:0.95rem; margin-top:1.25rem;">Ways of working</h3>
+            <div class="pill-row">
+              <span class="pill">Agile / Scrum (CSPO)</span>
+              <span class="pill">Cross-functional Collaboration</span>
+              <span class="pill">Supply Chain & Ops</span>
+            </div>
+          </div>
+
+          <div>
+            <div class="section-heading">Highlights</div>
+            <h2 class="section-title">Certifications & Extras</h2>
+
+            <h3 style="font-size:0.95rem; margin-top:0.75rem;">Certifications</h3>
+            <ul class="list-compact">
+              <li>Certified Scrum Product Owner® (CSPO®)</li>
+              <li>Lean Six Sigma – Green Belt</li>
+              <li>SQL for Data Analysis</li>
+              <li>Generative AI for Product Managers</li>
+            </ul>
+
+            <h3 style="font-size:0.95rem; margin-top:1.25rem;">Publications</h3>
+            <ul class="list-compact">
+              <li>IoT-based Smart Wallet Security and Fake Currency Detection System</li>
+              <li>IoT-based Comprehensive Retail Malpractice Detection and Payment System</li>
+            </ul>
+
+            <h3 style="font-size:0.95rem; margin-top:1.25rem;">Languages</h3>
+            <ul class="list-compact">
+              <li>Tamil (Native / Bilingual)</li>
+              <li>English (Professional Working)</li>
+              <li>Hindi (Elementary)</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+      <section id="contact">
+        <div class="section-heading">Contact</div>
+        <h2 class="section-title">Say hi.</h2>
+        <p class="section-description">
+          Whether it’s a role, a project idea, or just a conversation about product, I’m always happy to connect.
+        </p>
+
+        <div class="contact-card">
+          <div>
+            <div class="contact-heading">Let’s build something useful.</div>
+            <p class="contact-note">
+              The fastest way to reach me is via email or LinkedIn. I’m especially interested in product roles
+              that sit at the intersection of data, operations, and user experience.
+            </p>
+          </div>
+          <div class="contact-links">
+            <a class="contact-chip" href="mailto:adithya.narayan2404@gmail.com">
+              <span>✉</span><span>adithya.narayan2404@gmail.com</span>
+            </a>
+            <a class="contact-chip" href="https://www.linkedin.com/in/a-narayan" target="_blank" rel="noreferrer">
+              <span>in</span><span>LinkedIn</span>
+            </a>
+            <!-- Add more chips as needed, e.g., GitHub, resume link -->
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      © <span id="year"></span> Adithya Narayan. Built with HTML & CSS.
+    </footer>
+  </div>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
